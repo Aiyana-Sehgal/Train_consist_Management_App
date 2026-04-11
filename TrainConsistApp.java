@@ -9,10 +9,22 @@ public class TrainConsistApp {
 
         List<String> trainConsist = new ArrayList<>();
 
-        System.out.println("Initial number of bogies: " + trainConsist.size());
+        System.out.println("After adding bogies: ");
 
-        System.out.println("Current state of the train: " + trainConsist);
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC Chair");
+        trainConsist.add("First Class");
+        System.out.println("Passenger bogies :" + trainConsist);
 
+        System.out.println("After Removing 'AC Chair': ");
+        trainConsist.remove("AC Chair");
+        System.out.println("Passenger bogies :" + trainConsist);
+
+        System.out.println("Checking if 'Sleeper' exists: ");
+        System.out.println("Contains Sleeper? : " + trainConsist.contains("Sleeper"));
+
+        System.out.println("Final Train Passenger Consist: ");
+        System.out.println(trainConsist);
         System.out.println("Train consist initialized successfully.");
     }
 }
