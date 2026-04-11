@@ -1,6 +1,5 @@
 
-import java.util.LinkedList;
-import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 public class TrainConsistApp {
@@ -9,25 +8,17 @@ public class TrainConsistApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        List<String> trainConsist = new LinkedList<>();
+        Set<String> trainConsist = new LinkedHashSet<>();
 
-        trainConsist.add(0 , "Engine");
-        trainConsist.add(1 , "Sleeper");
-        trainConsist.add(2 , "AC");
-        trainConsist.add(3 , "Cargo");
-        trainConsist.add(4 , "Guard");
+        trainConsist.add("Engine");
+        trainConsist.add("Sleeper");
+        
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard");
 
-        System.out.println("Initial Train Consist ");
+        System.out.println("Final Train Formation ");
         System.out.println(trainConsist);
 
-        System.out.println("After Inserting 'Pamtry Car' at position 2");
-        trainConsist.add(2 , "Pantry Car");
-
-        System.out.println("After removing first and last bogie");
-        trainConsist.remove(0);
-        trainConsist.remove(4);
-        System.out.println(trainConsist);
-
-        System.out.println("UC4 ordered consist operations completed...");
+        System.out.println("UC5 formation setup completed...");
     }
 }
