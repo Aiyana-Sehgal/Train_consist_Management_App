@@ -1,5 +1,5 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 public class TrainConsistApp {
 
@@ -7,24 +7,18 @@ public class TrainConsistApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        List<String> trainConsist = new ArrayList<>();
+        Set <String> bogies = new HashSet<>();
 
-        System.out.println("After adding bogies: ");
+        bogies.add("BG101");
+        bogies.add("BG102");
+        bogies.add("BG103");
+        bogies.add("BG104");
 
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC Chair");
-        trainConsist.add("First Class");
-        System.out.println("Passenger bogies :" + trainConsist);
+        bogies.add("BG101");
+        bogies.add("BG102");
 
-        System.out.println("After Removing 'AC Chair': ");
-        trainConsist.remove("AC Chair");
-        System.out.println("Passenger bogies :" + trainConsist);
-
-        System.out.println("Checking if 'Sleeper' exists: ");
-        System.out.println("Contains Sleeper? : " + trainConsist.contains("Sleeper"));
-
-        System.out.println("Final Train Passenger Consist: ");
-        System.out.println(trainConsist);
-        System.out.println("Train consist initialized successfully.");
+        System.out.println("Bogies IDs after insertion: ");
+        System.out.println(bogies);
+        System.out.println("UC3 uniqueness validation completed.. ");
     }
 }
