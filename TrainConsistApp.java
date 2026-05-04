@@ -1,31 +1,43 @@
-import java.util.*;
-import java.util.stream.*;
+// Custom Exception Class
+class InvalidCapacityException extends Exception {
+    public InvalidCapacityException(String message) {
+        super(message);
+    }
+}
 
+// Bogie Class
+class Bogie {
+    String type;
+    int capacity;
+
+    Bogie(String type, int capacity) throws InvalidCapacityException {
+        if (capacity <= 0) {
+            throw new InvalidCapacityException(
+                "Capacity must be positive for bogie type: " + type
+            );
+        }
+        this.type = type;
+        this.capacity = capacity;
+    }
+
+    @Override
+    public String toString() {
+        return type + " Bogie with capacity " + capacity;
+    }
+}
+
+// Main Application
 public class TrainConsistApp {
     public static void main(String[] args) {
-        List<String> bogies = Arrays.asList(
-            "Sleeper", "AC Chair", "First Class", "General", "Luxury"
-        );
+        try {
+            Bogie b1 = new Bogie("Sleeper", 72);
+            System.out.println(b1);
 
-        // Traditional Loop Approach
-        long startLoop = System.nanoTime();
-        int countLoop = 0;
-        for (String b : bogies) {
-            if (b.startsWith("S")) {
-                countLoop++;
-            }
+            Bogie b2 = new Bogie("AC Chair", 0); // Invalid capacity
+            System.out.println(b2);
+
+        } catch (InvalidCapacityException e) {
+            System.out.println("❌ Error: " + e.getMessage());
         }
-        long endLoop = System.nanoTime();
-        System.out.println("Loop Count: " + countLoop);
-        System.out.println("Loop Time: " + (endLoop - startLoop) + " ns");
-
-        // Streams API Approach
-        long startStream = System.nanoTime();
-        long countStream = bogies.stream()
-            .filter(b -> b.startsWith("S"))
-            .count();
-        long endStream = System.nanoTime();
-        System.out.println("Stream Count: " + countStream);
-        System.out.println("Stream Time: " + (endStream - startStream) + " ns");
     }
 }
