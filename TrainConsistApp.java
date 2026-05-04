@@ -1,45 +1,41 @@
-// Custom Runtime Exception
-class CargoSafetyException extends RuntimeException {
-    public CargoSafetyException(String message) {
-        super(message);
+class PassengerBogie {
+    String type;
+    int capacity;
+
+    PassengerBogie(String type, int capacity) {
+        this.type = type;
+        this.capacity = capacity;
+    }
+
+    @Override
+    public String toString() {
+        return type + " (" + capacity + ")";
     }
 }
 
-// Goods Bogie Class
-class GoodsBogie {
-    String shape;
-    String cargo;
-
-    public GoodsBogie(String shape) {
-        this.shape = shape;
-    }
-
-    public void assignCargo(String cargo) {
-        try {
-            // Safety rule: Rectangular bogies cannot carry Petroleum
-            if (shape.equalsIgnoreCase("Rectangular") && cargo.equalsIgnoreCase("Petroleum")) {
-                throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be carried in a Rectangular bogie!");
-            }
-            this.cargo = cargo;
-            System.out.println("✅ Cargo assigned successfully: " + cargo + " to " + shape + " bogie.");
-        } catch (CargoSafetyException e) {
-            System.out.println("❌ Error: " + e.getMessage());
-        } finally {
-            System.out.println("Cargo assignment validation completed.");
-        }
-    }
-}
-
-// Main Application
 public class TrainConsistApp {
     public static void main(String[] args) {
-        GoodsBogie b1 = new GoodsBogie("Cylindrical");
-        b1.assignCargo("Petroleum");  // Safe assignment
+        PassengerBogie[] bogies = {
+            new PassengerBogie("Sleeper", 72),
+            new PassengerBogie("AC Chair", 54),
+            new PassengerBogie("First Class", 36),
+            new PassengerBogie("General", 90)
+        };
 
-        GoodsBogie b2 = new GoodsBogie("Rectangular");
-        b2.assignCargo("Petroleum");  // Unsafe assignment triggers exception
+        // Bubble Sort by capacity
+        for (int i = 0; i < bogies.length - 1; i++) {
+            for (int j = 0; j < bogies.length - i - 1; j++) {
+                if (bogies[j].capacity > bogies[j + 1].capacity) {
+                    PassengerBogie temp = bogies[j];
+                    bogies[j] = bogies[j + 1];
+                    bogies[j + 1] = temp;
+                }
+            }
+        }
 
-        GoodsBogie b3 = new GoodsBogie("Rectangular");
-        b3.assignCargo("Coal");       // Safe assignment
+        System.out.println("Sorted Passenger Bogies by Capacity:");
+        for (PassengerBogie b : bogies) {
+            System.out.println(b);
+        }
     }
 }
