@@ -1,24 +1,39 @@
+import java.util.*;
+import java.util.stream.Collectors;
 
-import java.util.LinkedHashSet;
-import java.util.Set;
+class Bogie {
+    String id;
+    String type; // e.g., "Sleeper", "AC", "General"
+
+    Bogie(String id, String type) {
+        this.id = id;
+        this.type = type;
+    }
+
+    @Override
+    public String toString() {
+        return id + "(" + type + ")";
+    }
+}
 
 public class TrainConsistApp {
-
     public static void main(String[] args) {
+        List<Bogie> bogies = Arrays.asList(
+            new Bogie("B1", "Sleeper"),
+            new Bogie("B2", "Sleeper"),
+            new Bogie("B3", "AC"),
+            new Bogie("B4", "General"),
+            new Bogie("B5", "AC"),
+            new Bogie("B6", "General")
+        );
 
-        System.out.println("=== Train Consist Management App ===");
+        // Group bogies by type
+        Map<String, List<Bogie>> groupedBogies = bogies.stream()
+            .collect(Collectors.groupingBy(b -> b.type));
 
-        Set<String> trainConsist = new LinkedHashSet<>();
-
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
-
-        System.out.println("Final Train Formation ");
-        System.out.println(trainConsist);
-
-        System.out.println("UC5 formation setup completed...");
+        // Print grouped bogies
+        groupedBogies.forEach((type, bogieList) -> {
+            System.out.println(type + " -> " + bogieList);
+        });
     }
 }
