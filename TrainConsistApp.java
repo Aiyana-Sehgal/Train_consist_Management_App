@@ -1,24 +1,23 @@
-
-import java.util.LinkedHashSet;
-import java.util.Set;
-
 public class TrainConsistApp {
-
     public static void main(String[] args) {
+        // Array of bogie IDs
+        int[] bogieIds = {101, 102, 103, 104, 105};
 
-        System.out.println("=== Train Consist Management App ===");
+        int searchId = 103; // ID to search
+        boolean found = false;
 
-        Set<String> trainConsist = new LinkedHashSet<>();
+        // Linear Search
+        for (int id : bogieIds) {
+            if (id == searchId) {
+                found = true;
+                break;
+            }
+        }
 
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
-
-        System.out.println("Final Train Formation ");
-        System.out.println(trainConsist);
-
-        System.out.println("UC5 formation setup completed...");
+        if (found) {
+            System.out.println("✅ Bogie ID " + searchId + " found in the train consist.");
+        } else {
+            System.out.println("❌ Bogie ID " + searchId + " not found.");
+        }
     }
 }
