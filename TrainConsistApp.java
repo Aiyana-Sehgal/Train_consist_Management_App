@@ -1,24 +1,14 @@
-
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.Arrays;
 
 public class TrainConsistApp {
-
     public static void main(String[] args) {
+        // Array of bogie type names
+        String[] bogies = {"Sleeper", "AC Chair", "First Class", "General", "Luxury"};
 
-        System.out.println("=== Train Consist Management App ===");
+        // Sort using built-in Arrays.sort()
+        Arrays.sort(bogies);
 
-        Set<String> trainConsist = new LinkedHashSet<>();
-
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
-
-        System.out.println("Final Train Formation ");
-        System.out.println(trainConsist);
-
-        System.out.println("UC5 formation setup completed...");
+        // Print sorted result
+        System.out.println("Sorted Bogie Names: " + Arrays.toString(bogies));
     }
 }
