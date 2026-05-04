@@ -1,43 +1,38 @@
-import java.util.Scanner;
-import java.util.regex.Pattern;
-import java.util.regex.Matcher;
+import java.util.*;
+import java.util.stream.*;
+
+class Bogie {
+    String type;   // Rectangular, Cylindrical
+    String cargo;  // Coal, Petroleum, etc.
+
+    Bogie(String type, String cargo) {
+        this.type = type;
+        this.cargo = cargo;
+    }
+}
 
 public class TrainConsistApp {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        List<Bogie> bogies = Arrays.asList(
+            new Bogie("Rectangular", "Coal"),
+            new Bogie("Cylindrical", "Petroleum"),
+            new Bogie("Rectangular", "Grain"),
+            new Bogie("Cylindrical", "Petroleum")
+        );
 
-        // Regex patterns
-        String trainIdPattern = "TRN-\\d{4}";
-        String cargoCodePattern = "PET-[A-Z]{2}";
+        // Safety rule: Cylindrical bogies must carry Petroleum
+        boolean isSafe = bogies.stream()
+            .allMatch(b -> {
+                if (b.type.equalsIgnoreCase("Cylindrical")) {
+                    return b.cargo.equalsIgnoreCase("Petroleum");
+                }
+                return true; // Non-cylindrical bogies can carry anything
+            });
 
-        System.out.print("Enter Train ID: ");
-        String trainId = sc.nextLine();
-
-        System.out.print("Enter Cargo Code: ");
-        String cargoCode = sc.nextLine();
-
-        // Compile patterns
-        Pattern trainPattern = Pattern.compile(trainIdPattern);
-        Pattern cargoPattern = Pattern.compile(cargoCodePattern);
-
-        // Create matchers
-        Matcher trainMatcher = trainPattern.matcher(trainId);
-        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
-
-        // Validate Train ID
-        if (trainMatcher.matches()) {
-            System.out.println("Train ID is valid.");
+        if (isSafe) {
+            System.out.println("✅ Train is SAFE and compliant.");
         } else {
-            System.out.println("Train ID is INVALID.");
+            System.out.println("❌ Train is NOT safe. Safety rules violated.");
         }
-
-        // Validate Cargo Code
-        if (cargoMatcher.matches()) {
-            System.out.println("Cargo Code is valid.");
-        } else {
-            System.out.println("Cargo Code is INVALID.");
-        }
-
-        sc.close();
     }
 }
