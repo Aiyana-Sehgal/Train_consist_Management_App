@@ -1,14 +1,23 @@
-import java.util.Arrays;
-
 public class TrainConsistApp {
     public static void main(String[] args) {
-        // Array of bogie type names
-        String[] bogies = {"Sleeper", "AC Chair", "First Class", "General", "Luxury"};
+        // Array of bogie IDs
+        int[] bogieIds = {101, 102, 103, 104, 105};
 
-        // Sort using built-in Arrays.sort()
-        Arrays.sort(bogies);
+        int searchId = 103; // ID to search
+        boolean found = false;
 
-        // Print sorted result
-        System.out.println("Sorted Bogie Names: " + Arrays.toString(bogies));
+        // Linear Search
+        for (int id : bogieIds) {
+            if (id == searchId) {
+                found = true;
+                break;
+            }
+        }
+
+        if (found) {
+            System.out.println("✅ Bogie ID " + searchId + " found in the train consist.");
+        } else {
+            System.out.println("❌ Bogie ID " + searchId + " not found.");
+        }
     }
 }
