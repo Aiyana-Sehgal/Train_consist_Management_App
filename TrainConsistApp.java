@@ -1,38 +1,31 @@
 import java.util.*;
 import java.util.stream.*;
 
-class Bogie {
-    String type;   // Rectangular, Cylindrical
-    String cargo;  // Coal, Petroleum, etc.
-
-    Bogie(String type, String cargo) {
-        this.type = type;
-        this.cargo = cargo;
-    }
-}
-
 public class TrainConsistApp {
     public static void main(String[] args) {
-        List<Bogie> bogies = Arrays.asList(
-            new Bogie("Rectangular", "Coal"),
-            new Bogie("Cylindrical", "Petroleum"),
-            new Bogie("Rectangular", "Grain"),
-            new Bogie("Cylindrical", "Petroleum")
+        List<String> bogies = Arrays.asList(
+            "Sleeper", "AC Chair", "First Class", "General", "Luxury"
         );
 
-        // Safety rule: Cylindrical bogies must carry Petroleum
-        boolean isSafe = bogies.stream()
-            .allMatch(b -> {
-                if (b.type.equalsIgnoreCase("Cylindrical")) {
-                    return b.cargo.equalsIgnoreCase("Petroleum");
-                }
-                return true; // Non-cylindrical bogies can carry anything
-            });
-
-        if (isSafe) {
-            System.out.println("✅ Train is SAFE and compliant.");
-        } else {
-            System.out.println("❌ Train is NOT safe. Safety rules violated.");
+        // Traditional Loop Approach
+        long startLoop = System.nanoTime();
+        int countLoop = 0;
+        for (String b : bogies) {
+            if (b.startsWith("S")) {
+                countLoop++;
+            }
         }
+        long endLoop = System.nanoTime();
+        System.out.println("Loop Count: " + countLoop);
+        System.out.println("Loop Time: " + (endLoop - startLoop) + " ns");
+
+        // Streams API Approach
+        long startStream = System.nanoTime();
+        long countStream = bogies.stream()
+            .filter(b -> b.startsWith("S"))
+            .count();
+        long endStream = System.nanoTime();
+        System.out.println("Stream Count: " + countStream);
+        System.out.println("Stream Time: " + (endStream - startStream) + " ns");
     }
 }
