@@ -1,32 +1,31 @@
-import java.util.Arrays;
+import java.util.*;
 
 public class TrainConsistApp {
     public static void main(String[] args) {
-        // Sorted array of bogie IDs
-        String[] bogieIds = {"101", "102", "103", "104", "105"};
+        // Example: empty bogie list
+        List<String> bogieIds = new ArrayList<>();
 
-        String searchKey = "103"; // Bogie ID to search
+        String searchKey = "103";
 
-        int low = 0;
-        int high = bogieIds.length - 1;
+        // Defensive check before search
+        if (bogieIds.isEmpty()) {
+            throw new IllegalStateException(
+                "❌ Cannot perform search: Train has no bogies."
+            );
+        }
+
+        // Linear search (or binary search if sorted)
         boolean found = false;
-
-        while (low <= high) {
-            int mid = (low + high) / 2;
-            int comparison = searchKey.compareTo(bogieIds[mid]);
-
-            if (comparison == 0) {
-                System.out.println("✅ Bogie ID " + searchKey + " found at index " + mid);
+        for (String id : bogieIds) {
+            if (id.equals(searchKey)) {
                 found = true;
                 break;
-            } else if (comparison < 0) {
-                high = mid - 1; // Search left half
-            } else {
-                low = mid + 1; // Search right half
             }
         }
 
-        if (!found) {
+        if (found) {
+            System.out.println("✅ Bogie ID " + searchKey + " found.");
+        } else {
             System.out.println("❌ Bogie ID " + searchKey + " not found.");
         }
     }
