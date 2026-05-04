@@ -1,39 +1,43 @@
-import java.util.*;
-import java.util.stream.*;
-
-class Bogie {
-    String id;
-    String type;   // e.g., "Sleeper", "AC", "General"
-    int capacity;  // number of seats
-
-    Bogie(String id, String type, int capacity) {
-        this.id = id;
-        this.type = type;
-        this.capacity = capacity;
-    }
-
-    @Override
-    public String toString() {
-        return id + "(" + type + ", " + capacity + ")";
-    }
-}
+import java.util.Scanner;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
 
 public class TrainConsistApp {
     public static void main(String[] args) {
-        List<Bogie> bogies = Arrays.asList(
-            new Bogie("B1", "Sleeper", 72),
-            new Bogie("B2", "Sleeper", 72),
-            new Bogie("B3", "AC", 54),
-            new Bogie("B4", "General", 90),
-            new Bogie("B5", "AC", 54),
-            new Bogie("B6", "General", 90)
-        );
+        Scanner sc = new Scanner(System.in);
 
-        // UC10: Count total seats using reduce
-        int totalSeats = bogies.stream()
-            .map(b -> b.capacity)          // extract seat capacity
-            .reduce(0, Integer::sum);      // sum them up
+        // Regex patterns
+        String trainIdPattern = "TRN-\\d{4}";
+        String cargoCodePattern = "PET-[A-Z]{2}";
 
-        System.out.println("Total seating capacity: " + totalSeats);
+        System.out.print("Enter Train ID: ");
+        String trainId = sc.nextLine();
+
+        System.out.print("Enter Cargo Code: ");
+        String cargoCode = sc.nextLine();
+
+        // Compile patterns
+        Pattern trainPattern = Pattern.compile(trainIdPattern);
+        Pattern cargoPattern = Pattern.compile(cargoCodePattern);
+
+        // Create matchers
+        Matcher trainMatcher = trainPattern.matcher(trainId);
+        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
+
+        // Validate Train ID
+        if (trainMatcher.matches()) {
+            System.out.println("Train ID is valid.");
+        } else {
+            System.out.println("Train ID is INVALID.");
+        }
+
+        // Validate Cargo Code
+        if (cargoMatcher.matches()) {
+            System.out.println("Cargo Code is valid.");
+        } else {
+            System.out.println("Cargo Code is INVALID.");
+        }
+
+        sc.close();
     }
 }
